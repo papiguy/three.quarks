@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>three.quarks WebGPU Example</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: #000;
+            width: 100vw;
+            height: 100vh;
+        }
+        #canvas {
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        #info {
+            position: absolute;
+            top: 10px;
+            left: 250px; /* Moved right to avoid all three Stats monitors */
+            color: white;
+            background: rgba(0,0,0,0.7);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        #controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: white;
+            background: rgba(0,0,0,0.7);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        button {
+            margin: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        /* Stats monitor styling */
+        canvas[id*="stats"] {
+            z-index: 1000;
+        }
+
+        /* Custom styling for better visibility */
+        div[style*="stats"] {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div id="info">
+        <h3>three.quarks WebGPU Demo</h3>
+        <p>FPS: <span id="fps">0</span></p>
+        <p>Particles: <span id="particles">0</span></p>
+        <p>Systems: <span id="systems">0</span></p>
+    </div>
+    <div id="controls">
+        <h4>Controls</h4>
+        <button id="playBtn">Play</button>
+        <button id="pauseBtn">Pause</button>
+        <button id="resetBtn">Reset</button>
+        <br>
+        <button id="addSystemBtn">Add System</button>
+        <button id="removeSystemBtn">Remove System</button>
+    </div>
+
+</body>
+</html>
